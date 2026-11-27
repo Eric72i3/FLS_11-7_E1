@@ -31,6 +31,7 @@ public class hangman {
         }
         System.out.println();
 
+
         int[] da = new int[AnzahlBuchstaben];
         char[] chars = wörter.get(zufallsIndex).toCharArray();
 
