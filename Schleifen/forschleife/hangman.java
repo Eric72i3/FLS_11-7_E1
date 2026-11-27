@@ -14,7 +14,9 @@ public class hangman {
         char buchstabe = ' ';
         int vorhanden = 0;
         int dammedge = 0;
-        int anzahlVersuche = 0;
+        int maxschaden = 12;
+        int richtig = 0;
+        int dammedgetest = 0;
         Path wortDatei = Path.of("Schleifen", "forschleife", "wörter");
         List<String> wörter = Files.readAllLines(wortDatei);
 
@@ -28,7 +30,6 @@ public class hangman {
             System.out.print("_ ");
         }
         System.out.println();
-        anzahlVersuche = AnzahlBuchstaben + 3;
 
 
         char[] chars = wörter.get(zufallsIndex).toCharArray();
@@ -38,29 +39,42 @@ public class hangman {
             System.out.println(c);//Debugg
         }
 
-        for(int i = 0; i < anzahlVersuche; i++) {
-            System.out.println("Du hast noch " + (anzahlVersuche - i) + " Versuche übrig.");
+        while(dammedge < maxschaden) {
             System.out.print("Gib einen Buchstaben ein: ");
             buchstabe = scanner.next().charAt(0);
             System.out.println("Du hast den Buchstaben '" + buchstabe + "' eingegeben.");
             System.out.println();
-            for(char c : chars) {
+            for(int i = 0; i < chars.length; i++) {
                 if (c == buchstabe) {
                     vorhanden++;
+                    System.out.println("test1");
                 }else{
-                    dammedge++;
+                    dammedgetest++;
+                    System.out.println("test2");
 
                 }
             }
-            if(vorhanden == anzahlVersuche){
+            if (dammedgetest != AnzahlBuchstaben)
+            {
+                richtig =richtig + vorhanden;
+            } else {
+                dammedge ++;
+            }
+            vorhanden = 0;
+            dammedgetest = 0;
+
+            if(richtig == AnzahlBuchstaben){
                 System.out.println("Du hast das Wort erraten!");
-                break;
+                System.exit(0);
             }
 
-            System.out.println("Vorhanden: " + vorhanden + " | Dammedge: " + dammedge);
+            System.out.println("Vorhanden: " + richtig + " | Dammedge: " + dammedge);
 
         }
 
-        }
+        System.out.println("Du hast verloren!");
+        System.exit(0);
+
+    }
 
 }
