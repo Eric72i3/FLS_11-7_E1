@@ -31,7 +31,7 @@ public class hangman {
         }
         System.out.println();
 
-
+        int[] da = new int[AnzahlBuchstaben];
         char[] chars = wörter.get(zufallsIndex).toCharArray();
 
         System.out.println("Einzelne Buchstaben:");
@@ -44,16 +44,29 @@ public class hangman {
             buchstabe = scanner.next().charAt(0);
             System.out.println("Du hast den Buchstaben '" + buchstabe + "' eingegeben.");
             System.out.println();
+
             for(int i = 0; i < chars.length; i++) {
-                if (c == buchstabe) {
+                if (chars[i] == buchstabe) {
                     vorhanden++;
+                    System.out.println("i: " + i);
+                    da[i] = 1;
+                    System.out.println("da: " + da[i]);
                     System.out.println("test1");
                 }else{
                     dammedgetest++;
                     System.out.println("test2");
-
                 }
             }
+
+            for(int i = 0; i < chars.length; i++) {
+                    if (da[i] == 1) {
+                        System.out.print(chars[i] + " ");
+                    } else {
+                        System.out.print("_ ");
+                    }
+            }
+            System.out.println();
+
             if (dammedgetest != AnzahlBuchstaben)
             {
                 richtig =richtig + vorhanden;
