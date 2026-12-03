@@ -1,3 +1,6 @@
+// Probleme: Wenn Richtig  vorkommt und man es zmei mal errät, wird es nicht als fehler gezählt.
+
+
 package Schleifen.forschleife;
 
 import java.io.IOException;
@@ -22,7 +25,8 @@ public class hangman {
 
         int zufallsIndex = (int) (Math.random() * wörter.size());//  wörter.get(zufallsIndex) ist das Zufallswort
        // System.out.println("Zufallswort: " + wörter.get(zufallsIndex));// Ausgabe des Zufallswortes zum Testen
-        int AnzahlBuchstaben = wörter.get(zufallsIndex).length();// testet die anzahl der Buchstaben
+       String wort = wörter.get(zufallsIndex).toUpperCase(); // Konvertiert das Wort in Kleinbuchstabeno
+        int AnzahlBuchstaben = wort.length();// testet die anzahl der Buchstaben
         // System.out.println("Anzahl der Buchstaben: " + AnzahlBuchstaben);// Ausgabe der Anzahl der Buchstaben zum Testen
         //Ki Ende
 
@@ -33,8 +37,9 @@ public class hangman {
         System.out.println();
 
 
-        int[] da = new int[AnzahlBuchstaben];
-        char[] chars = wörter.get(zufallsIndex).toCharArray();
+
+        boolean[] da = new boolean[AnzahlBuchstaben];
+        char[] chars = wort.toCharArray();
 
        // System.out.println("Einzelne Buchstaben:");  // EInzelne Buchstaben Ausgabe
        // for (char c : chars) {
@@ -44,21 +49,26 @@ public class hangman {
         while(dammedge < maxschaden) {
             System.out.print("Gib einen Buchstaben ein: ");
             buchstabe = scanner.next().charAt(0);
+            buchstabe = Character.toUpperCase(buchstabe); // Konvertiert den Buchstaben in Großbuchstaben
             System.out.println("Du hast den Buchstaben '" + buchstabe + "' eingegeben.");
             System.out.println();
 
             for(int i = 0; i < chars.length; i++) {
-                if (chars[i] == buchstabe) {
+                if (chars[i] == buchstabe) { // prüfung ob der Buchstabe im Wort vorhanden ist
+                   if (da[i] == true) {
+                        System.out.println("Du hast den Buchstaben '" + buchstabe + "' bereits erraten.");
+                    } else {
                     vorhanden++;
                   //  System.out.println("i: " + i); // Anzeige der Position des Buchstabens im Wort
-                    da[i] = 1;
+                    da[i] = true;
                   //  System.out.println("da: " + da[i]); // Anzeige der Position des Buchstabens im Array da 
                    // System.out.println("test1");
                 }
             }
+            }
 
             for(int i = 0; i < chars.length; i++) {
-                    if (da[i] == 1) {
+                    if (da[i] == true) {
                         System.out.print(chars[i] + " ");
                     } else {
                         System.out.print("_ ");
