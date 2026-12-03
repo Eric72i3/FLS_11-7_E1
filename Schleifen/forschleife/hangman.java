@@ -11,19 +11,20 @@ public class hangman {
     public static void main(String[] args) throws IOException {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Willkommen zu Hangman!");
-        char buchstabe = ' ';
-        int vorhanden = 0;
-        int dammedge = 0;
-        int maxschaden = 12;
-        int richtig = 0;
-        int dammedgetest = 0;
+        char buchstabe = ' '; //eingegebener Buchstabe
+        int vorhanden = 0;  //Test ob und wie odt der buchstabe im wort vorhanen ist danach wird es zu richtig addiert und auf 0 gesetzt
+        int dammedge = 0;  // Der schaden
+        int maxschaden = 12; // Max fehler
+        int richtig = 0;  // Anzahl der tatsächlich erratenen Buchstaben
+        //Ki Anfang
         Path wortDatei = Path.of("Schleifen", "forschleife", "wörter");
         List<String> wörter = Files.readAllLines(wortDatei);
 
-        int zufallsIndex = (int) (Math.random() * wörter.size());//  wörter.get(zufallsIndex) ist das ist das Zufallswort
-        System.out.println("Zufallswort: " + wörter.get(zufallsIndex));// Debug
+        int zufallsIndex = (int) (Math.random() * wörter.size());//  wörter.get(zufallsIndex) ist das Zufallswort
+       // System.out.println("Zufallswort: " + wörter.get(zufallsIndex));// Ausgabe des Zufallswortes zum Testen
         int AnzahlBuchstaben = wörter.get(zufallsIndex).length();// testet die anzahl der Buchstaben
-        System.out.println("Anzahl der Buchstaben: " + AnzahlBuchstaben);// Debug
+        // System.out.println("Anzahl der Buchstaben: " + AnzahlBuchstaben);// Ausgabe der Anzahl der Buchstaben zum Testen
+        //Ki Ende
 
         System.out.println();
         for(int i = 0; i < AnzahlBuchstaben; i++) {
@@ -35,10 +36,10 @@ public class hangman {
         int[] da = new int[AnzahlBuchstaben];
         char[] chars = wörter.get(zufallsIndex).toCharArray();
 
-        System.out.println("Einzelne Buchstaben:");
-        for (char c : chars) {
-            System.out.println(c);//Debugg
-        }
+       // System.out.println("Einzelne Buchstaben:");  // EInzelne Buchstaben Ausgabe
+       // for (char c : chars) {
+       //     System.out.println(c);//Debugg
+       // }
 
         while(dammedge < maxschaden) {
             System.out.print("Gib einen Buchstaben ein: ");
@@ -49,13 +50,10 @@ public class hangman {
             for(int i = 0; i < chars.length; i++) {
                 if (chars[i] == buchstabe) {
                     vorhanden++;
-                    System.out.println("i: " + i);
+                  //  System.out.println("i: " + i); // Anzeige der Position des Buchstabens im Wort
                     da[i] = 1;
-                    System.out.println("da: " + da[i]);
-                    System.out.println("test1");
-                }else{
-                    dammedgetest++;
-                    System.out.println("test2");
+                  //  System.out.println("da: " + da[i]); // Anzeige der Position des Buchstabens im Array da 
+                   // System.out.println("test1");
                 }
             }
 
@@ -68,14 +66,14 @@ public class hangman {
             }
             System.out.println();
 
-            if (dammedgetest != AnzahlBuchstaben)
+            if (vorhanden >= 1)
             {
                 richtig =richtig + vorhanden;
             } else {
                 dammedge ++;
             }
             vorhanden = 0;
-            dammedgetest = 0;
+            
 
             if(richtig == AnzahlBuchstaben){
                 System.out.println("Du hast das Wort erraten!");
