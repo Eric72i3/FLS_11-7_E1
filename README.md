@@ -39,3 +39,14 @@ FLS_11-7_E1/
 
 Mit diesem Beispiel übe ich die Grundlagen von Java: Klassen, die
 `main`-Methode und die Ausgabe mit `System.out.println`.
+
+## Textadventure
+
+Im Ordner `TextAdventure` liegt ein deutschsprachiges Konsolenabenteuer mit
+Entscheidungen, einem Rätsel und vier möglichen Enden. Zum Kompilieren und
+Starten im Projektverzeichnis:
+
+```bash
+javac -d out/text-adventure TextAdventure/TextAdventure.java
+java -cp out/text-adventure TextAdventure
+```
